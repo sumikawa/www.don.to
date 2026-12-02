@@ -440,15 +440,10 @@ div#name {
   top: 0;
   width: 100%;
   max-width: 100%;
-  transition: width 220ms ease;
 }
 
-#search:focus-within {
+#search:where(:focus-within, :has(.pagefind-ui__drawer:not(.pagefind-ui__hidden))) {
   width: min(25rem, 100%);
-}
-
-#search:focus-within .pagefind-ui__form {
-  width: 100%;
 }
 
 #search .pagefind-ui__search-input {
@@ -771,12 +766,6 @@ div.amazon-info {
     width: auto;
     display: block;
     margin: 0 0 0.2rem;
-  }
-
-  #search .pagefind-ui__form,
-  #search:focus-within .pagefind-ui__form {
-    top: 0;
-    width: 100%;
   }
 
   #search .pagefind-ui__search-input {
