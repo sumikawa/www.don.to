@@ -1,3 +1,45 @@
+var SECRET_PASSWORD_STORAGE_KEY = 'secret-page-password';
+
+function loadSavedSecretPassword() {
+  try {
+    return window.localStorage.getItem(SECRET_PASSWORD_STORAGE_KEY) || '';
+  } catch (_error) {
+    try {
+      return window.sessionStorage.getItem(SECRET_PASSWORD_STORAGE_KEY) || '';
+    } catch (_sessionError) {
+      return '';
+    }
+  }
+}
+
+function saveSecretPassword(password) {
+  if (!password) return;
+
+  try {
+    window.localStorage.setItem(SECRET_PASSWORD_STORAGE_KEY, password);
+  } catch (_error) {
+    try {
+      window.sessionStorage.setItem(SECRET_PASSWORD_STORAGE_KEY, password);
+    } catch (_sessionError) {
+      // Ignore storage errors in restricted browsing modes.
+    }
+  }
+}
+
+function clearSavedSecretPassword() {
+  try {
+    window.localStorage.removeItem(SECRET_PASSWORD_STORAGE_KEY);
+  } catch (_error) {
+    // Ignore storage errors.
+  }
+
+  try {
+    window.sessionStorage.removeItem(SECRET_PASSWORD_STORAGE_KEY);
+  } catch (_sessionError) {
+    // Ignore storage errors.
+  }
+}
+
 function base64ToBytes(base64) {
   var binary = window.atob(base64);
   var bytes = new Uint8Array(binary.length);
@@ -158,14 +200,26 @@ function initializeSecretGate() {
     return;
   }
 
-  input.focus();
+  var savedPassword = loadSavedSecretPassword();
+  if (savedPassword) {
+    decryptSecretPage(payload, savedPassword).then(function (html) {
+      unlockSecretPage(html);
+    }).catch(function () {
+      clearSavedSecretPassword();
+      input.focus();
+    });
+  } else {
+    input.focus();
+  }
 
   form.addEventListener('submit', async function (event) {
     event.preventDefault();
     clearSecretGateMessage(message);
 
     try {
-      var html = await decryptSecretPage(payload, input.value);
+      var password = input.value;
+      var html = await decryptSecretPage(payload, password);
+      saveSecretPassword(password);
       input.value = '';
       unlockSecretPage(html);
     } catch (_error) {
@@ -200,6 +254,20 @@ function initializeSecretBlocks() {
   }
 
   var activeTrigger = null;
+  var autoUnlockPromise = null;
+
+  if (cryptoSupported && payload) {
+    var savedPassword = loadSavedSecretPassword();
+    if (savedPassword) {
+      autoUnlockPromise = decryptSecretBlocks(payload, savedPassword).then(function (decryptedBlocks) {
+        unlockSecretBlocks(decryptedBlocks);
+      }).catch(function () {
+        clearSavedSecretPassword();
+      }).finally(function () {
+        autoUnlockPromise = null;
+      });
+    }
+  }
 
   function openModal(trigger) {
     activeTrigger = trigger || null;
@@ -238,6 +306,15 @@ function initializeSecretBlocks() {
         if (details.dataset.secretUnlocked === 'true') return;
 
         event.preventDefault();
+        if (autoUnlockPromise) {
+          autoUnlockPromise.then(function () {
+            if (details.dataset.secretUnlocked !== 'true') {
+              openModal(summary);
+            }
+          });
+          return;
+        }
+
         openModal(summary);
       });
     }
@@ -273,7 +350,9 @@ function initializeSecretBlocks() {
     if (submitButton) submitButton.disabled = true;
 
     try {
-      var decryptedBlocks = await decryptSecretBlocks(payload, input.value);
+      var password = input.value;
+      var decryptedBlocks = await decryptSecretBlocks(payload, password);
+      saveSecretPassword(password);
       unlockSecretBlocks(decryptedBlocks);
       closeModal();
     } catch (_error) {
