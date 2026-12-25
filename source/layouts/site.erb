@@ -40,12 +40,23 @@
   else
     ''
   end %>
-  <% secret_payload_json = secret_page? ? encrypted_secret_page_payload_json(page_body + tags_markup) : nil %>
+  <% if secret_page? %>
+    <% secret_payload_json = encrypted_secret_page_payload_json(unwrap_secret_blocks(page_body) + tags_markup) %>
+    <% secret_blocks_payload_json = nil %>
+  <% else %>
+    <% secret_payload_json = nil %>
+    <% secret_blocks_result = process_secret_blocks(page_body) %>
+    <% page_body = secret_blocks_result[:html] %>
+    <% secret_blocks_payload_json = secret_blocks_result[:payload_json] %>
+  <% end %>
+  <% has_secret_blocks = !secret_blocks_payload_json.nil? %>
   <body
     class="<%= 'secret-page secret-locked' if secret_page? %>"
     data-source-path="<%= current_page.source_file.sub(File.expand_path(config[:source]), '') %>"
     <% if secret_page? %>
       data-secret-page="true"
+    <% elsif has_secret_blocks %>
+      data-secret-blocks="true"
     <% end %>
   >
     <% if secret_page? %>
@@ -65,6 +76,26 @@
         </div>
       </div>
       <script id="secret-page-payload" type="application/json"><%= secret_payload_json %></script>
+    <% elsif has_secret_blocks %>
+      <div class="secret-gate" id="secret-gate" role="dialog" aria-modal="true" aria-labelledby="secret-gate-title" hidden>
+        <div class="secret-gate__panel">
+          <h1 id="secret-gate-title">Password Required</h1>
+          <p>この非公開コンテンツを表示するにはパスワードを入力してください。</p>
+          <form id="secret-gate-form" class="secret-gate__form">
+            <label class="secret-gate__label" for="secret-gate-password">Password</label>
+            <input id="secret-gate-password" class="secret-gate__input" type="password" autocomplete="current-password" required>
+            <div class="secret-gate__actions">
+              <button class="secret-gate__submit" type="submit">Unlock</button>
+              <button id="secret-gate-cancel" class="secret-gate__cancel" type="button">Cancel</button>
+            </div>
+            <p id="secret-gate-message" class="secret-gate__message" aria-live="polite"></p>
+          </form>
+          <noscript>
+            <p class="secret-gate__message secret-gate__message--visible">JavaScript is required to open this content.</p>
+          </noscript>
+        </div>
+      </div>
+      <script id="secret-blocks-payload" type="application/json"><%= secret_blocks_payload_json %></script>
     <% end %>
     <div class="container">
       <div class="centerblock">

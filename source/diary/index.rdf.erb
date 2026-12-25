@@ -18,7 +18,7 @@ Dir.glob(["source/diary/#{thisyear}/[01]*.html.md.erb", "source/diary/#{thisyear
 	key = dir.sub(/\//, "")
         item.push(key)
         md = filename.match(/(\d\d\d\d)\/(\d\d)(\d\d)-/)
-        body = partial filename.sub(/^source\//, "")
+        body = mask_secret_blocks(partial(filename.sub(/^source\//, "")))
         detail[key] = <<-_EOF_
         <title>#{md[1]}/#{md[2]}/#{md[3]}: #{t}</title>
         <link>#{aburl}#{key}</link>

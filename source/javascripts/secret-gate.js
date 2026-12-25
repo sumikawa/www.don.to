@@ -35,11 +35,9 @@ async function deriveSecretPageKey(password, salt, iterations) {
   );
 }
 
-async function decryptSecretPage(payload, password) {
-  var salt = base64ToBytes(payload.salt);
-  var iv = base64ToBytes(payload.iv);
-  var ciphertext = base64ToBytes(payload.ciphertext);
-  var key = await deriveSecretPageKey(password, salt, payload.iterations);
+async function decryptSecretCiphertext(key, ivBase64, ciphertextBase64) {
+  var iv = base64ToBytes(ivBase64);
+  var ciphertext = base64ToBytes(ciphertextBase64);
   var plaintext = await window.crypto.subtle.decrypt(
     {
       name: 'AES-GCM',
@@ -52,6 +50,44 @@ async function decryptSecretPage(payload, password) {
   return new TextDecoder().decode(plaintext);
 }
 
+async function decryptSecretPage(payload, password) {
+  var salt = base64ToBytes(payload.salt);
+  var key = await deriveSecretPageKey(password, salt, payload.iterations);
+  return decryptSecretCiphertext(key, payload.iv, payload.ciphertext);
+}
+
+async function decryptSecretBlocks(payload, password) {
+  var salt = base64ToBytes(payload.salt);
+  var key = await deriveSecretPageKey(password, salt, payload.iterations);
+
+  return Promise.all(payload.blocks.map(async function (block) {
+    var html = await decryptSecretCiphertext(key, block.iv, block.ciphertext);
+    return {
+      id: block.id,
+      html: html
+    };
+  }));
+}
+
+function canUseSecretCrypto() {
+  return Boolean(
+    window.crypto &&
+    window.crypto.subtle &&
+    typeof TextEncoder !== 'undefined' &&
+    typeof TextDecoder !== 'undefined'
+  );
+}
+
+function showSecretGateMessage(messageEl, text) {
+  messageEl.textContent = text;
+  messageEl.classList.add('secret-gate__message--visible');
+}
+
+function clearSecretGateMessage(messageEl) {
+  messageEl.textContent = '';
+  messageEl.classList.remove('secret-gate__message--visible');
+}
+
 function unlockSecretPage(html) {
   var container = document.getElementById('secret-page-content');
   if (!container) return;
@@ -60,9 +96,42 @@ function unlockSecretPage(html) {
   document.body.classList.remove('secret-locked');
   document.dispatchEvent(new CustomEvent('secret-page:unlock', {
     detail: {
-      container: container
+      container: container,
+      containers: [container]
     }
   }));
+}
+
+function unlockSecretBlocks(decryptedBlocks) {
+  var unlockedContainers = [];
+
+  decryptedBlocks.forEach(function (entry) {
+    var details = document.querySelector('.secret-block[data-secret-block-id="' + entry.id + '"]');
+    if (!details) return;
+
+    var content = details.querySelector('.secret-block__content');
+    if (!content) return;
+
+    content.innerHTML = entry.html;
+    details.dataset.secretUnlocked = 'true';
+    details.classList.add('secret-block--unlocked');
+
+    var hint = details.querySelector('.secret-block__hint');
+    if (hint) {
+      hint.textContent = 'クリックで開閉';
+    }
+
+    details.open = true;
+    unlockedContainers.push(content);
+  });
+
+  if (unlockedContainers.length > 0) {
+    document.dispatchEvent(new CustomEvent('secret-page:unlock', {
+      detail: {
+        containers: unlockedContainers
+      }
+    }));
+  }
 }
 
 function initializeSecretGate() {
@@ -76,9 +145,8 @@ function initializeSecretGate() {
 
   if (!payloadElement || !form || !input || !message) return;
 
-  if (!window.crypto || !window.crypto.subtle || typeof TextEncoder === 'undefined' || typeof TextDecoder === 'undefined') {
-    message.textContent = 'This browser cannot decrypt protected pages.';
-    message.classList.add('secret-gate__message--visible');
+  if (!canUseSecretCrypto()) {
+    showSecretGateMessage(message, 'This browser cannot decrypt protected pages.');
     return;
   }
 
@@ -86,8 +154,7 @@ function initializeSecretGate() {
   try {
     payload = JSON.parse(payloadElement.textContent);
   } catch (_error) {
-    message.textContent = 'This page payload is invalid.';
-    message.classList.add('secret-gate__message--visible');
+    showSecretGateMessage(message, 'This page payload is invalid.');
     return;
   }
 
@@ -95,19 +162,130 @@ function initializeSecretGate() {
 
   form.addEventListener('submit', async function (event) {
     event.preventDefault();
-    message.textContent = '';
-    message.classList.remove('secret-gate__message--visible');
+    clearSecretGateMessage(message);
 
     try {
       var html = await decryptSecretPage(payload, input.value);
       input.value = '';
       unlockSecretPage(html);
     } catch (_error) {
-      message.textContent = 'Incorrect password.';
-      message.classList.add('secret-gate__message--visible');
+      showSecretGateMessage(message, 'Incorrect password.');
       input.select();
     }
   });
 }
 
-document.addEventListener('DOMContentLoaded', initializeSecretGate);
+function initializeSecretBlocks() {
+  var body = document.body;
+  if (!body || body.dataset.secretBlocks !== 'true') return;
+
+  var payloadElement = document.getElementById('secret-blocks-payload');
+  var gate = document.getElementById('secret-gate');
+  var form = document.getElementById('secret-gate-form');
+  var input = document.getElementById('secret-gate-password');
+  var message = document.getElementById('secret-gate-message');
+  var cancelButton = document.getElementById('secret-gate-cancel');
+  var submitButton = form ? form.querySelector('.secret-gate__submit') : null;
+
+  if (!payloadElement || !gate || !form || !input || !message) return;
+
+  var cryptoSupported = canUseSecretCrypto();
+  var payload = null;
+  if (cryptoSupported) {
+    try {
+      payload = JSON.parse(payloadElement.textContent);
+    } catch (_error) {
+      payload = null;
+    }
+  }
+
+  var activeTrigger = null;
+
+  function openModal(trigger) {
+    activeTrigger = trigger || null;
+    clearSecretGateMessage(message);
+
+    if (!cryptoSupported) {
+      showSecretGateMessage(message, 'This browser cannot decrypt protected content.');
+    } else if (!payload) {
+      showSecretGateMessage(message, 'This content payload is invalid.');
+    }
+
+    gate.hidden = false;
+    gate.classList.add('secret-gate--open');
+    body.classList.add('secret-modal-open');
+    input.focus();
+  }
+
+  function closeModal() {
+    gate.classList.remove('secret-gate--open');
+    gate.hidden = true;
+    body.classList.remove('secret-modal-open');
+    input.value = '';
+    clearSecretGateMessage(message);
+
+    if (activeTrigger && typeof activeTrigger.focus === 'function') {
+      activeTrigger.focus();
+    }
+    activeTrigger = null;
+  }
+
+  var blockElements = document.querySelectorAll('details.secret-block');
+  blockElements.forEach(function (details) {
+    var summary = details.querySelector('.secret-block__summary');
+    if (summary) {
+      summary.addEventListener('click', function (event) {
+        if (details.dataset.secretUnlocked === 'true') return;
+
+        event.preventDefault();
+        openModal(summary);
+      });
+    }
+
+    details.addEventListener('toggle', function () {
+      if (details.open && details.dataset.secretUnlocked !== 'true') {
+        details.open = false;
+      }
+    });
+  });
+
+  if (cancelButton) {
+    cancelButton.addEventListener('click', closeModal);
+  }
+
+  gate.addEventListener('click', function (event) {
+    if (event.target === gate) {
+      closeModal();
+    }
+  });
+
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape' && !gate.hidden) {
+      closeModal();
+    }
+  });
+
+  form.addEventListener('submit', async function (event) {
+    event.preventDefault();
+    if (!cryptoSupported || !payload) return;
+
+    clearSecretGateMessage(message);
+    if (submitButton) submitButton.disabled = true;
+
+    try {
+      var decryptedBlocks = await decryptSecretBlocks(payload, input.value);
+      unlockSecretBlocks(decryptedBlocks);
+      closeModal();
+    } catch (_error) {
+      showSecretGateMessage(message, 'Incorrect password.');
+      input.select();
+    } finally {
+      if (submitButton) submitButton.disabled = false;
+    }
+  });
+}
+
+document.addEventListener('DOMContentLoaded', function () {
+  initializeSecretGate();
+  initializeSecretBlocks();
+});

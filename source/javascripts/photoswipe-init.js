@@ -1,10 +1,11 @@
 var initPhotoSwipeFromDOM;
+var photoSwipeShowMetadata = false;
+var photoSwipeActiveGallery = null;
+var photoSwipeActiveItems = null;
+var photoSwipeKeydownBound = false;
 
 initPhotoSwipeFromDOM = function (gallerySelector) {
   var scope = document.querySelector(gallerySelector) || document;
-  var showMetadata = false;
-  var activeGallery = null;
-  var activeItems = null;
   var escapeHtml = function (value) {
     return String(value)
       .replace(/&/g, '&amp;')
@@ -55,7 +56,7 @@ initPhotoSwipeFromDOM = function (gallerySelector) {
     var html = buildCaptionHtml(item);
 
     content.innerHTML = html;
-    caption.hidden = !showMetadata || html === '';
+    caption.hidden = !photoSwipeShowMetadata || html === '';
   };
   var getSwipeElements = function () {
     return scope.querySelectorAll('a.swipe');
@@ -120,8 +121,8 @@ initPhotoSwipeFromDOM = function (gallerySelector) {
       dataSource: items,
       preload: [1, 5],
       doubleTapAction: function (releasePoint, e) {
-        showMetadata = !showMetadata;
-        updateCaption(activeGallery, activeItems);
+        photoSwipeShowMetadata = !photoSwipeShowMetadata;
+        updateCaption(photoSwipeActiveGallery, photoSwipeActiveItems);
       }
     };
 
@@ -138,8 +139,8 @@ initPhotoSwipeFromDOM = function (gallerySelector) {
     }
 
     var gallery = new PhotoSwipe(options);
-    activeGallery = gallery;
-    activeItems = items;
+    photoSwipeActiveGallery = gallery;
+    photoSwipeActiveItems = items;
     gallery.on('afterInit', function () {
       updateCaption(gallery, items);
     });
@@ -147,8 +148,8 @@ initPhotoSwipeFromDOM = function (gallerySelector) {
       updateCaption(gallery, items);
     });
     gallery.on('destroy', function () {
-      activeGallery = null;
-      activeItems = null;
+      photoSwipeActiveGallery = null;
+      photoSwipeActiveItems = null;
     });
     gallery.init();
   };
@@ -200,29 +201,32 @@ initPhotoSwipeFromDOM = function (gallerySelector) {
     return params;
   };
 
-  document.addEventListener('keydown', function (e) {
-    if (!activeGallery) {
-      return;
-    }
-    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.isContentEditable) {
-      return;
-    }
+  if (!photoSwipeKeydownBound) {
+    photoSwipeKeydownBound = true;
+    document.addEventListener('keydown', function (e) {
+      if (!photoSwipeActiveGallery) {
+        return;
+      }
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.isContentEditable) {
+        return;
+      }
 
-    if (e.key === 'x' || e.key === 'X') {
-      showMetadata = !showMetadata;
-      updateCaption(activeGallery, activeItems);
-    }
-  });
+      if (e.key === 'x' || e.key === 'X') {
+        photoSwipeShowMetadata = !photoSwipeShowMetadata;
+        updateCaption(photoSwipeActiveGallery, photoSwipeActiveItems);
+      }
+    });
+  }
 
   // Set up click handlers for all swipe elements
   var swipeElements = getSwipeElements();
   for (var j = 0; j < swipeElements.length; j++) {
     var swipeEl = swipeElements[j];
+    swipeEl.setAttribute('data-pswp-uid', j + 1);
     if (swipeEl.dataset.pswpInitialized === 'true') {
       continue;
     }
 
-    swipeEl.setAttribute('data-pswp-uid', j + 1);
     swipeEl.addEventListener('click', onThumbnailsClick);
     swipeEl.dataset.pswpInitialized = 'true';
   }

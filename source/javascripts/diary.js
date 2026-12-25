@@ -41,7 +41,8 @@ function decorateAddresses(scope) {
 
 function decorateImageParagraphs(scope) {
   var root = scope || document;
-  var paragraphs = root.querySelectorAll('main p');
+  var selector = root === document ? 'main p' : 'p';
+  var paragraphs = root.querySelectorAll(selector);
 
   paragraphs.forEach(function (paragraph) {
     var children = Array.from(paragraph.children);
@@ -82,5 +83,9 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 
 document.addEventListener('secret-page:unlock', function (event) {
-  initializeDiaryEnhancements(event.detail && event.detail.container);
+  var detail = (event && event.detail) || {};
+  var containers = detail.containers || (detail.container ? [detail.container] : []);
+  containers.forEach(function (container) {
+    initializeDiaryEnhancements(container);
+  });
 });

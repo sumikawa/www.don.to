@@ -925,7 +925,8 @@ div.amazon-info {
   }
 }
 
-body.secret-locked {
+body.secret-locked,
+body.secret-modal-open {
   overflow: hidden;
 }
 
@@ -945,7 +946,8 @@ body.secret-locked .container {
   backdrop-filter: blur(6px);
 }
 
-body.secret-locked .secret-gate {
+body.secret-locked .secret-gate,
+.secret-gate.secret-gate--open {
   display: flex;
 }
 
@@ -986,6 +988,15 @@ body.secret-locked .secret-gate {
   box-sizing: border-box;
 }
 
+.secret-gate__actions {
+  display: flex;
+  gap: 0.65rem;
+}
+
+.secret-gate__actions .secret-gate__submit {
+  flex: 1;
+}
+
 .secret-gate__submit {
   padding: 0.72rem 1rem;
   border: 0;
@@ -994,6 +1005,22 @@ body.secret-locked .secret-gate {
   color: #fff;
   font: inherit;
   font-weight: 700;
+  cursor: pointer;
+}
+
+.secret-gate__submit:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.secret-gate__cancel {
+  padding: 0.72rem 1.15rem;
+  border: 1px solid rgba(31, 79, 70, 0.3);
+  border-radius: 999px;
+  background: transparent;
+  color: #1f4f46;
+  font: inherit;
+  font-weight: 600;
   cursor: pointer;
 }
 
@@ -1006,4 +1033,78 @@ body.secret-locked .secret-gate {
 
 .secret-gate__message--visible {
   visibility: visible;
+}
+
+.secret-block {
+  margin: 1.25rem 0;
+  border: 1px dashed rgba(31, 79, 70, 0.35);
+  border-radius: 12px;
+  background: rgba(255, 253, 247, 0.72);
+}
+
+.secret-block--unlocked {
+  border-style: solid;
+  border-color: rgba(31, 79, 70, 0.2);
+  background: rgba(255, 253, 247, 0.45);
+}
+
+.secret-block__summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 0.75rem;
+  padding: 0.75rem 1rem;
+  color: #1f4f46;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+
+.secret-block__summary::-webkit-details-marker {
+  display: none;
+}
+
+.secret-block__title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.secret-block__title::before {
+  content: '▸';
+  display: inline-block;
+  transition: transform 0.15s ease;
+}
+
+.secret-block[open] > .secret-block__summary .secret-block__title::before {
+  transform: rotate(90deg);
+}
+
+.secret-block__hint {
+  font-size: 0.85em;
+  font-weight: 400;
+  opacity: 0.78;
+}
+
+.secret-block__content {
+  padding: 0.25rem 1rem 1rem;
+}
+
+.secret-block__content:empty {
+  display: none;
+}
+
+.secret-block__content > :first-child {
+  margin-top: 0;
+}
+
+.secret-block__content > :last-child {
+  margin-bottom: 0;
+}
+
+.secret-block__noscript {
+  margin: 0;
+  padding: 0 1rem 0.85rem;
+  color: #a22;
 }
