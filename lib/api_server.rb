@@ -9,6 +9,8 @@ class ApiServer < Sinatra::Base
   include LinkHelpers
   include DiaryIndexHelpers
 
+  TABELOG_URL_PREFIXES = ['https://tabelog.com/', 'https://s.tabelog.com/'].freeze
+
   set :host_authorization, { permitted_hosts: ['localhost', 'stage.don.to'] }
 
   # Configure logging
@@ -111,7 +113,7 @@ class ApiServer < Sinatra::Base
   def apply_content_filters(content, full_path)
     content.lines.map do |line|
       stripped_line = line.strip
-      if stripped_line.start_with?('https://tabelog.com/')
+      if stripped_line.start_with?(*TABELOG_URL_PREFIXES)
         begin
           tabelog(stripped_line)
         rescue StandardError
