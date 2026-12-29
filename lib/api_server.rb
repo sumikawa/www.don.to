@@ -51,7 +51,7 @@ class ApiServer < Sinatra::Base
   end
 
   # Write a file
-  # rubocop:disable Metrics/BlockLength
+  # rubocop:disable-next Metrics/BlockLength
   post '/' do
     content_type :json
     begin
@@ -89,7 +89,6 @@ class ApiServer < Sinatra::Base
       { error: e.message }.to_json
     end
   end
-  # rubocop:enable Metrics/BlockLength
 
   private
 

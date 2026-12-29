@@ -23,5 +23,6 @@ group :development do
   gem 'sinatra', require: false
 end
 
+gem 'eventmachine', git: 'https://github.com/eventmachine/eventmachine.git', branch: 'master'
 gem 'middleman-livereload', git: 'https://github.com/middleman/middleman-livereload.git', branch: 'master'
 gem 'webrick'

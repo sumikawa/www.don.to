@@ -50,14 +50,12 @@ module DaylogHelpers
   end
 
   def normalize_daylog_tags(tags)
-    case tags
-    when String
-      tags.split(',').map(&:strip).reject(&:empty?)
-    when Array
-      tags.map(&:to_s).map(&:strip).reject(&:empty?)
-    else
-      []
-    end
+    list = case tags
+           when String then tags.split(',')
+           when Array then tags
+           else return []
+           end
+    list.map { |tag| tag.to_s.strip }.reject(&:empty?)
   end
 
   def process_amazon(line)
