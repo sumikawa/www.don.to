@@ -32,8 +32,8 @@ d = d1 - d2
 <% if d.any? %>
   <dl>
     <% d.each do |dir| %>
-      <% gen_index dir %>
-      <dt><%= "#{dir}.html.md.erb... generated" %></dt>
+      <% gen_index dir %><%# herb:disable erb-no-unused-expressions %>
+      <dt><%= dir %>.html.md.erb... generated</dt>
     <% end %>
   </dl>
 <% end %>

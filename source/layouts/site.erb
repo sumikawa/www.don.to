@@ -28,18 +28,17 @@
 
   <% page_body = yield.to_s %>
   <% page_tags = current_page_tags %>
-  <% tags_markup = if page_tags.any?
-    capture_html do %>
+  <% tags_markup = '' %>
+  <% if page_tags.any? %>
+    <% tags_markup = capture_html do %>
       <div class="tags">
         Tags:
         <% page_tags.each do |tag| %>
           <%= tag_to(tag) %>
         <% end %>
       </div>
-    <% end
-  else
-    ''
-  end %>
+    <% end %>
+  <% end %>
   <% if secret_page? %>
     <% secret_payload_json = encrypted_secret_page_payload_json(unwrap_secret_blocks(page_body) + tags_markup) %>
     <% secret_blocks_payload_json = nil %>
@@ -75,7 +74,7 @@
           </noscript>
         </div>
       </div>
-      <script id="secret-page-payload" type="application/json"><%= secret_payload_json %></script>
+      <script id="secret-page-payload" type="application/json"><%= secret_payload_json %></script><%# herb:disable html-allowed-script-type, erb-no-unsafe-script-interpolation %>
     <% elsif has_secret_blocks %>
       <div class="secret-gate" id="secret-gate" role="dialog" aria-modal="true" aria-labelledby="secret-gate-title" hidden>
         <div class="secret-gate__panel">
@@ -95,7 +94,7 @@
           </noscript>
         </div>
       </div>
-      <script id="secret-blocks-payload" type="application/json"><%= secret_blocks_payload_json %></script>
+      <script id="secret-blocks-payload" type="application/json"><%= secret_blocks_payload_json %></script><%# herb:disable html-allowed-script-type, erb-no-unsafe-script-interpolation %>
     <% end %>
     <div class="container">
       <div class="centerblock">
@@ -103,7 +102,7 @@
           <% if current_page.data.top == true %>
             <div id="dayd">Daydreamers On the Net</div>
             <div id="doyou">- Do you dream a daydream? -</div>
-	  <% end %>
+          <% end %>
           <div id="search"></div>
           <main data-pagefind-body>
             <% unless current_page.data.top == true %>
@@ -124,11 +123,11 @@
         </div>
       </div>
       <div class="sidebar">
-	<% unless current_page.data.top == true %>
-	  <div class="titleblock">
-	    <h1><a href="/">すみかわ日記</a></h1>
-	  </div>
-	<% end %>
+        <% unless current_page.data.top == true %>
+          <div class="titleblock">
+            <h1><a href="/">すみかわ日記</a></h1>
+          </div>
+        <% end %>
         <%= partial "layouts/photofooter" %>
       </div>
       <%= partial "layouts/pswp" %>

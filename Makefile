@@ -52,6 +52,13 @@ autogen::
 fix::
 	$(RUBY_BUNDLE) rubocop --autocorrect-all
 
+herb::
+	$(RUBY_BUNDLE) herb analyze
+	$(RUBY_BUNDLE) herb lint
+
+herb-fix::
+	$(RUBY_BUNDLE) herb lint --fix
+
 gencss::
 	$(RUBY_BUNDLE) rougify style $(THEME) | sed '/\.highlight {/,/}/d' > source/stylesheets/code.css
 

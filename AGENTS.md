@@ -52,6 +52,10 @@ Use this file as the default operating guide when making changes in this repo.
   - `make test-codex`
 - Run RuboCop:
   - `bundle exec rubocop`
+- Run Herb (ERB/HTML analysis and linting):
+  - `bundle exec herb analyze`
+  - `bundle exec herb lint`
+  - `make herb`
 - Start the site and API together:
   - `make run`
 - Build the site:

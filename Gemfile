@@ -12,6 +12,7 @@ gem 'unicode_utils'
 
 group :development do
   gem 'debug'
+  gem 'herb', require: false
   gem 'htmlbeautifier'
   gem 'nokogiri'
   gem 'pry'
