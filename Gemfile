@@ -21,6 +21,7 @@ group :development do
   gem 'rmagick'
   gem 'rspec'
   gem 'rubocop', require: false
+  gem 'rubocop-erb', require: false
   gem 'sinatra', require: false
 end
 

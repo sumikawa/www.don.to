@@ -10,11 +10,11 @@
     <% else %>
       <link href="/pagefind/pagefind-ui.css" rel="stylesheet">
     <% end %>
-    <%= stylesheet_link_tag "code" %>
-    <%= stylesheet_link_tag "photoswipe" %>
-    <%= stylesheet_link_tag "style" %>
+    <%= stylesheet_link_tag 'code' %>
+    <%= stylesheet_link_tag 'photoswipe' %>
+    <%= stylesheet_link_tag 'style' %>
     <% if environment?(:development) %>
-      <%= stylesheet_link_tag "edit" %>
+      <%= stylesheet_link_tag 'edit' %>
     <% end %>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -128,21 +128,21 @@
             <h1><a href="/">すみかわ日記</a></h1>
           </div>
         <% end %>
-        <%= partial "layouts/photofooter" %>
+        <%= partial 'layouts/photofooter' %>
       </div>
-      <%= partial "layouts/pswp" %>
+      <%= partial 'layouts/pswp' %>
     </div>
-    <%= javascript_include_tag "diary" %>
-    <%= javascript_include_tag "secret-gate" %>
+    <%= javascript_include_tag 'diary' %>
+    <%= javascript_include_tag 'secret-gate' %>
     <% if environment?(:development) %>
-      <%= javascript_include_tag "editor" %>
+      <%= javascript_include_tag 'editor' %>
       <script src="https://www.don.to/pagefind/pagefind-ui.js"></script>
     <% else %>
       <script src="/pagefind/pagefind-ui.js"></script>
     <% end %>
-    <%= javascript_include_tag "search" %>
-    <%= javascript_include_tag "photoswipe.umd.min" %>
-    <%= javascript_include_tag "photoswipe-init" %>
+    <%= javascript_include_tag 'search' %>
+    <%= javascript_include_tag 'photoswipe.umd.min' %>
+    <%= javascript_include_tag 'photoswipe-init' %>
     <script src="https://cdn.jsdelivr.net/npm/mermaid@10.5.0/dist/mermaid.min.js"></script>
   </body>
 </html>

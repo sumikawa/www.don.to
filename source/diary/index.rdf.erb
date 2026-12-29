@@ -10,15 +10,15 @@ limit = data.site.limit
 Dir.glob(["source/diary/#{thisyear}/[01]*.html.md.erb", "source/diary/#{thisyear - 1}/[01]*.html.md.erb"]).sort.reverse.slice(0, limit).each do |filename|
   next if filename =~ /secret/
   File.open(filename) do |f|
-    while line = f.gets
+    while (line = f.gets)
       break if line =~ /draft:\strue/
       if line =~ /title:\s*(.*)/
-        t = $1
-        dir = filename.sub(/^source\/diary/, "").sub(/.html\.md\.erb/, "/")
-	key = dir.sub(/\//, "")
+        t = Regexp.last_match(1)
+        dir = filename.sub(%r{^source/diary}, '').sub(/.html\.md\.erb/, '/')
+        key = dir.sub('/', '')
         item.push(key)
-        md = filename.match(/(\d\d\d\d)\/(\d\d)(\d\d)-/)
-        body = mask_secret_blocks(partial(filename.sub(/^source\//, "")))
+        md = filename.match(%r{(\d\d\d\d)/(\d\d)(\d\d)-})
+        body = mask_secret_blocks(partial(filename.sub(%r{^source/}, '')))
         detail[key] = <<-_EOF_
         <title>#{md[1]}/#{md[2]}/#{md[3]}: #{t}</title>
         <link>#{aburl}#{key}</link>

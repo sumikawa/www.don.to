@@ -3,7 +3,7 @@ title: Drafts
 ---
 <%
 index = []
-Dir.glob("source/diary/*/[01]*.html.md.erb").each do |filename|
+Dir.glob('source/diary/*/[01]*.html.md.erb').each do |filename|
   header = YAML.load_file(filename)
   if header['draft']
     index << gen_link(filename, header['title'] || data.site.notitle, true)
@@ -17,13 +17,13 @@ end
 <%
 d1 = []
 d2 = []
-for year in (thisyear - 1)..(thisyear)
+((thisyear - 1)..thisyear).each do |year|
   Dir.glob(File.expand_path("#{data.site.imagerootdir}/diary/#{year}/*")).each do |dirname|
     d1 << "#{year}/#{File.basename(dirname)}"
   end
   FileUtils.mkdir_p("source/diary/#{year}")
   Dir.glob(File.expand_path("source/diary/#{year}/*")).each do |dirname|
-    d2 << "#{year}/#{File.basename(dirname)}".sub(/\.html\.md\.erb/, '')
+    d2 << "#{year}/#{File.basename(dirname)}".sub('.html.md.erb', '')
   end
 end
 d = d1 - d2

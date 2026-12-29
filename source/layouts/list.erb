@@ -6,13 +6,14 @@
       </pre>
       <%
         imagerdir = File.expand_path("#{data.site.imagerootdir}#{current_page.url}")
-        indexfile = File.expand_path("source#{current_page.url}".sub(/\/\s*$/, '') + ".html.md.erb")
+        base = "source#{current_page.url}".sub(%r{/\s*$}, '')
+        indexfile = File.expand_path("#{base}.html.md.erb")
         if Dir.exist? imagerdir
-          yaml = YAML.load(open(indexfile))
-          yaml['files'] = `ls #{imagerdir}`.split(' ')
-          open(indexfile, "w") do |f|
+          yaml = YAML.safe_load_file(indexfile)
+          yaml['files'] = `ls #{imagerdir}`.split
+          File.open(indexfile, 'w') do |f|
             YAML.dump(yaml, f)
-            f.puts "---"
+            f.puts '---'
           end
         end
       %>
