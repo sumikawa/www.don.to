@@ -168,6 +168,7 @@ anime:
 - source/diary/1998/1219-dvd.html.md.erb
 - source/diary/1999/0627-yoshidak.html.md.erb
 - source/diary/1999/1011-dvd.html.md.erb
+- source/diary/2026/1201-movie.html.md.erb
 anniversary:
 - source/diary/2000/0408-20thanni.html.md.erb
 - source/diary/2006/0407-lawrys.html.md.erb
@@ -322,6 +323,7 @@ aws:
 - source/diary/2025/0605-dinner.html.md.erb
 - source/diary/2025/0819-party.html.md.erb
 - source/diary/2026/0530-aws.html.md.erb
+- source/diary/2026/1104-party.html.md.erb
 baby:
 - source/diary/2003/1231-sana.html.md.erb
 - source/diary/2005/0903-echo.html.md.erb
@@ -825,6 +827,7 @@ beer:
 - source/diary/2025/0313-dinner.html.md.erb
 - source/diary/2026/0219-scent.html.md.erb
 - source/diary/2026/0913-mm.html.md.erb
+- source/diary/2026/1225-meguro.html.md.erb
 beijing:
 - source/diary/2001/0505-peijing.html.md.erb
 - source/diary/2003/0826-beijing.html.md.erb
@@ -930,6 +933,7 @@ bike:
 - source/diary/2026/0713-camp.html.md.erb
 - source/diary/2026/0715-camp.html.md.erb
 - source/diary/2026/0727-gyoza.html.md.erb
+- source/diary/2026/1215-miura.html.md.erb
 billiards:
 - source/diary/2017/0505-hodogaya.html.md.erb
 - source/diary/2017/0506-ren.html.md.erb
@@ -1399,6 +1403,7 @@ cafe:
 - source/diary/2026/0913-mm.html.md.erb
 - source/diary/2026/1006-nagasima.html.md.erb
 - source/diary/2026/1020-mm.html.md.erb
+- source/diary/2026/1129-coffee.html.md.erb
 cairo:
 - source/diary/2004/0709-egypt.html.md.erb
 - source/diary/2004/0710-egypt.html.md.erb
@@ -1520,6 +1525,7 @@ camp:
 - source/diary/2026/0713-camp.html.md.erb
 - source/diary/2026/0714-camp.html.md.erb
 - source/diary/2026/0715-camp.html.md.erb
+- source/diary/2026/1108-camp.html.md.erb
 canada:
 - source/diary/2005/0622-ottawa.html.md.erb
 - source/diary/2005/0623-ottawa.html.md.erb
@@ -1562,6 +1568,7 @@ castle:
 - source/diary/2015/1230-odawara.html.md.erb
 - source/diary/2018/0506-kobe.html.md.erb
 - source/diary/2025/1104-gifu.html.md.erb
+- source/diary/2026/1116-hukusima.html.md.erb
 cat:
 - source/diary/1998/0817-iol.html.md.erb
 - source/diary/1998/1122-cat.html.md.erb
@@ -1856,6 +1863,7 @@ coffee:
 - source/diary/2023/1021-kamakura.html.md.erb
 - source/diary/2024/0209-kusatu.html.md.erb
 - source/diary/2025/0111-kamakura.html.md.erb
+- source/diary/2026/1129-coffee.html.md.erb
 comedy:
 - source/diary/1998/1101-monty.html.md.erb
 - source/diary/1998/1124-dvd.html.md.erb
@@ -2487,6 +2495,7 @@ daughter:
 - source/diary/2026/0317-secret.html.md.erb
 - source/diary/2026/0531-camp.html.md.erb
 - source/diary/2026/0605-secret.html.md.erb
+- source/diary/2026/1025-festival.html.md.erb
 day camp:
 - source/diary/2019/0804-camp.html.md.erb
 - source/diary/2023/1014-camp.html.md.erb
@@ -2499,6 +2508,7 @@ day camp:
 - source/diary/2024/1109-camp.html.md.erb
 - source/diary/2025/0804-camp.html.md.erb
 - source/diary/2025/1117-camp.html.md.erb
+- source/diary/2026/1108-camp.html.md.erb
 demo:
 - source/diary/2002/0619-winxp.html.md.erb
 - source/diary/2002/1104-copenhagen.html.md.erb
@@ -3640,6 +3650,7 @@ festival:
 - source/diary/2024/1124-mitasai.html.md.erb
 - source/diary/2025/1012-hodogaya.html.md.erb
 - source/diary/2025/1017-secret.html.md.erb
+- source/diary/2026/1025-festival.html.md.erb
 fieldtrip:
 - source/diary/2009/0523-ensoku.html.md.erb
 - source/diary/2010/0509-park.html.md.erb
@@ -4208,6 +4219,7 @@ friend:
 - source/diary/2025/0805-sinbasi.html.md.erb
 - source/diary/2025/0824-ookurayama.html.md.erb
 - source/diary/2026/0918-hodogaya.html.md.erb
+- source/diary/2026/1113-party.html.md.erb
 fruits:
 - source/diary/2004/0221-lyche.html.md.erb
 - source/diary/2006/1115-melon.html.md.erb
@@ -4238,6 +4250,8 @@ fukuoka:
 - source/diary/2011/1209-kyushu.html.md.erb
 - source/diary/2011/1209-kyushu2.html.md.erb
 - source/diary/2011/1210-kyushu.html.md.erb
+fukushima:
+- source/diary/2026/1116-hukusima.html.md.erb
 funeral:
 - source/diary/2007/1107-secret.html.md.erb
 funny:
@@ -4294,6 +4308,7 @@ gadget:
 - source/diary/2026/0808-galaxy.html.md.erb
 - source/diary/2026/0904-android.html.md.erb
 - source/diary/2026/0927-note.html.md.erb
+- source/diary/2026/1216-orcaecho.html.md.erb
 galaxyzfold:
 - source/diary/2026/0808-galaxy.html.md.erb
 - source/diary/2026/0904-android.html.md.erb
@@ -4789,6 +4804,7 @@ hodogaya:
 - source/diary/2026/0918-hodogaya.html.md.erb
 - source/diary/2026/0927-tennouchou.html.md.erb
 - source/diary/2026/1018-park.html.md.erb
+- source/diary/2026/1129-coffee.html.md.erb
 hoi an:
 - source/diary/2025/0616-vietnam.html.md.erb
 - source/diary/2025/0617-vietnam.html.md.erb
@@ -5277,6 +5293,7 @@ italian:
 - source/diary/2022/1008-lunch.html.md.erb
 - source/diary/2026/0428-mm.html.md.erb
 - source/diary/2026/0927-tennouchou.html.md.erb
+- source/diary/2026/1124-party.html.md.erb
 italy:
 - source/diary/2003/0531-venice.html.md.erb
 - source/diary/2003/0601-venice.html.md.erb
@@ -5301,6 +5318,11 @@ iwate:
 - source/diary/2025/1211-iwate.html.md.erb
 - source/diary/2025/1212-iwate.html.md.erb
 - source/diary/2025/1213-iwate.html.md.erb
+- source/diary/2026/1117-iwate.html.md.erb
+- source/diary/2026/1118-iwate.html.md.erb
+- source/diary/2026/1119-iwate.html.md.erb
+- source/diary/2026/1120-iwate.html.md.erb
+- source/diary/2026/1121-iwate.html.md.erb
 izakaya:
 - source/diary/2006/0216-daikichi.html.md.erb
 - source/diary/2010/0419-nomi.html.md.erb
@@ -5314,6 +5336,8 @@ izakaya:
 - source/diary/2026/0601-musakosu.html.md.erb
 - source/diary/2026/0603-aomono.html.md.erb
 - source/diary/2026/0605-dinner.html.md.erb
+- source/diary/2026/1113-party.html.md.erb
+- source/diary/2026/1222-oji97.html.md.erb
 izu:
 - source/diary/2009/0810-dinner.html.md.erb
 - source/diary/2009/0810-lunch.html.md.erb
@@ -5547,6 +5571,9 @@ kamakura:
 - source/diary/2026/0722-kamakaura.html.md.erb
 - source/diary/2026/1017-kamakura.html.md.erb
 - source/diary/2026/1023-kamakura.html.md.erb
+- source/diary/2026/1123-kamakura.html.md.erb
+- source/diary/2026/1203-kamakura.html.md.erb
+- source/diary/2026/1219-kamakura.html.md.erb
 kamata:
 - source/diary/2025/1028-kamata.html.md.erb
 kame:
@@ -5601,6 +5628,7 @@ kanda:
 - source/diary/2019/0416-lunch.html.md.erb
 - source/diary/2019/0822-lunch.html.md.erb
 - source/diary/2019/0924-lunch.html.md.erb
+- source/diary/2026/1124-party.html.md.erb
 karaage:
 - source/diary/2006/0215-karaage.html.md.erb
 - source/diary/2015/0730-dinner.html.md.erb
@@ -5668,6 +5696,7 @@ kawasaki:
 keyboard:
 - source/diary/2009/0225-mac.html.md.erb
 - source/diary/2020/0805-hhkb.html.md.erb
+- source/diary/2026/1216-orcaecho.html.md.erb
 kids:
 - source/diary/2005/0503-sana.html.md.erb
 - source/diary/2005/0626-hanabi.html.md.erb
@@ -6661,6 +6690,7 @@ meguro:
 - source/diary/2024/1209-lunch.html.md.erb
 - source/diary/2026/0106-meguro.html.md.erb
 - source/diary/2026/0219-scent.html.md.erb
+- source/diary/2026/1225-meguro.html.md.erb
 memorial:
 - source/diary/2007/1107-secret.html.md.erb
 - source/diary/2008/0331-hoikuen.html.md.erb
@@ -6798,6 +6828,7 @@ miura:
 - source/diary/2025/0901-miura.html.md.erb
 - source/diary/2025/0902-miura.html.md.erb
 - source/diary/2026/0706-miura.html.md.erb
+- source/diary/2026/1215-miura.html.md.erb
 miyako:
 - source/diary/2021/1209-miyakozima.html.md.erb
 - source/diary/2021/1210-miyakozima.html.md.erb
@@ -6898,6 +6929,7 @@ movie:
 - source/diary/2020/0813-cinema.html.md.erb
 - source/diary/2021/0317-eva.html.md.erb
 - source/diary/2026/0205-movie.html.md.erb
+- source/diary/2026/1201-movie.html.md.erb
 moving:
 - source/diary/2005/0127-home.html.md.erb
 - source/diary/2010/0922-home.html.md.erb
@@ -7341,6 +7373,8 @@ ofuna:
 - source/diary/2026/0113-kamakura.html.md.erb
 - source/diary/2026/0119-kamakura.html.md.erb
 - source/diary/2026/1017-kamakura.html.md.erb
+- source/diary/2026/1203-kamakura.html.md.erb
+- source/diary/2026/1219-kamakura.html.md.erb
 oiso:
 - source/diary/2017/0827-pool.html.md.erb
 - source/diary/2019/0729-pool.html.md.erb
@@ -7499,6 +7533,10 @@ onsen:
 - source/diary/2026/0625-nagano.html.md.erb
 - source/diary/2026/0715-camp.html.md.erb
 - source/diary/2026/1009-nagasima.html.md.erb
+- source/diary/2026/1117-iwate.html.md.erb
+- source/diary/2026/1118-iwate.html.md.erb
+- source/diary/2026/1121-iwate.html.md.erb
+- source/diary/2026/1215-miura.html.md.erb
 ookurayama:
 - source/diary/2025/0824-ookurayama.html.md.erb
 osaka:
@@ -8029,6 +8067,11 @@ party:
 - source/diary/2026/0610-interop.html.md.erb
 - source/diary/2026/0707-ueno.html.md.erb
 - source/diary/2026/1010-dinner.html.md.erb
+- source/diary/2026/1104-party.html.md.erb
+- source/diary/2026/1113-party.html.md.erb
+- source/diary/2026/1124-party.html.md.erb
+- source/diary/2026/1222-oji97.html.md.erb
+- source/diary/2026/1225-meguro.html.md.erb
 pasta:
 - source/diary/2007/1215-japone.html.md.erb
 - source/diary/2014/0221-lunch.html.md.erb
@@ -8799,6 +8842,7 @@ reunion:
 - source/diary/2025/0526-tamati.html.md.erb
 - source/diary/2025/0819-party.html.md.erb
 - source/diary/2026/0530-aws.html.md.erb
+- source/diary/2026/1104-party.html.md.erb
 review:
 - source/diary/1998/1124-dvd.html.md.erb
 - source/diary/1999/0716-starwars.html.md.erb
@@ -9063,6 +9107,7 @@ school:
 - source/diary/2025/0721-mm.html.md.erb
 - source/diary/2025/1017-secret.html.md.erb
 - source/diary/2026/0317-secret.html.md.erb
+- source/diary/2026/1025-festival.html.md.erb
 science:
 - source/diary/2011/0211-ren.html.md.erb
 - source/diary/2011/0417-ren.html.md.erb
@@ -9322,6 +9367,7 @@ shinagawa:
 - source/diary/2023/0203-mya.html.md.erb
 - source/diary/2025/0124-sinagawa.html.md.erb
 - source/diary/2025/0227-niku.html.md.erb
+- source/diary/2026/1222-oji97.html.md.erb
 shinbashi:
 - source/diary/2010/0526-lunch.html.md.erb
 - source/diary/2010/1126-sinbasi.html.md.erb
@@ -9566,6 +9612,8 @@ snow:
 - source/diary/2021/0217-noto.html.md.erb
 - source/diary/2021/0218-noto.html.md.erb
 - source/diary/2026/0208-vote.html.md.erb
+- source/diary/2026/1119-iwate.html.md.erb
+- source/diary/2026/1120-iwate.html.md.erb
 snowboard:
 - source/diary/2000/0210-kameski.html.md.erb
 - source/diary/2004/1223-kitzbuhel.html.md.erb
@@ -10898,6 +10946,9 @@ trail:
 - source/diary/2026/0722-kamakaura.html.md.erb
 - source/diary/2026/1017-kamakura.html.md.erb
 - source/diary/2026/1023-kamakura.html.md.erb
+- source/diary/2026/1123-kamakura.html.md.erb
+- source/diary/2026/1203-kamakura.html.md.erb
+- source/diary/2026/1219-kamakura.html.md.erb
 train:
 - source/diary/2003/0606-milan.html.md.erb
 - source/diary/2007/0826-park.html.md.erb
@@ -11573,6 +11624,12 @@ travel:
 - source/diary/2026/1010-toba.html.md.erb
 - source/diary/2026/1011-nagasima.html.md.erb
 - source/diary/2026/1015-nagasima.html.md.erb
+- source/diary/2026/1116-hukusima.html.md.erb
+- source/diary/2026/1117-iwate.html.md.erb
+- source/diary/2026/1118-iwate.html.md.erb
+- source/diary/2026/1119-iwate.html.md.erb
+- source/diary/2026/1120-iwate.html.md.erb
+- source/diary/2026/1121-iwate.html.md.erb
 travelk:
 - source/diary/2005/0621-beer.html.md.erb
 tshirt:
